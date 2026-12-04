@@ -1,5 +1,4 @@
 const r = require("raylib");
-const { angle, circle, orbiters } = require("./configs");
 
 const drawCircles = (circle) => {
     r.DrawCircleLines(circle.x, circle.y, circle.r, r.WHITE);
@@ -7,17 +6,12 @@ const drawCircles = (circle) => {
 
 const drawRefPoint = (point) => r.DrawCircleV(point, 5, r.RED);
 
-const updateRef = (world) => {
-    const { circle, refLine } = world;
-    const rad = world.angle * (Math.PI / 180);
-    world.angle += -1;
-    refLine.end.x = circle.x + Math.cos(rad) * circle.r;
-    refLine.end.y = circle.y + Math.sin(rad) * circle.r;
-};
-
-const updateProjector = ({ projecterLine, refLine }) => {
+const updateProjector = ({ projecterLine, orbiters }) => {
+    const last = orbiters.at(-1);
+    projecterLine.start.x = last.x;
+    projecterLine.start.y = last.y;
     projecterLine.end.x++;
-    projecterLine.end.y = refLine.end.y;
+    projecterLine.end.y = last.y;
 };
 
 const createWavePoints = ({ projecterLine, wavePoints }) => {
@@ -51,7 +45,7 @@ const createOrbiters = (orbitConfig) => {
 };
 
 const updateNextOrbiter = (orbit, x, y, radius) => {
-    orbit.angle += orbit.speed;
+    orbit.angle += -orbit.speed;
     const rad = orbit.angle * (Math.PI / 180);
     orbit.x = x + radius * Math.cos(rad);
     orbit.y = y + radius * Math.sin(rad);
@@ -79,7 +73,6 @@ const drawOrbiters = (orbiters) => {
 module.exports = {
     drawCircles,
     drawRefPoint,
-    updateRef,
     updateProjector,
     createWavePoints,
     drawSine,

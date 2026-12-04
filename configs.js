@@ -13,7 +13,7 @@ const orbitConfig = {
     count: 7,
     r: 100,
     radiusDecriment: 20,
-    initialSpeed: 2,
+    initialSpeed: 1,
 };
 const orbiters = cir.createOrbiters(orbitConfig);
 
@@ -23,8 +23,8 @@ const refLine = {
 };
 
 const projecterLine = {
-    start: refLine.end,
-    end: { x: 500, y: circle.y },
+    start: { x: 0, y: 0 },
+    end: { x: 500, y: 0 },
 };
 
 const wavePoints = [];

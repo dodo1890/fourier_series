@@ -17,17 +17,16 @@ const setup = function () {
         screen: c.screen,
         orbitConfig: { ...c.orbitConfig },
         circle: { ...c.circle },
-        refLine: { ...c.refLine },
+        // refLine: { ...c.refLine },
+        orbiters: [...c.orbiters],
         projecterLine: { ...c.projecterLine },
         angle: c.angle,
-        orbiters: [...c.orbiters],
         wavePoints: c.wavePoints,
     };
     return world;
 };
 
 const update = (world) => {
-    cir.updateRef(world);
     cir.updateProjector(world);
     cir.createWavePoints(world);
     cir.updateOrbiter(world);
@@ -38,9 +37,9 @@ const draw = function (world) {
     r.ClearBackground(r.BLACK);
     cir.drawCircles(world.circle);
     // r.DrawLineV(world.refLine.start, world.refLine.end, r.WHITE);
-    // r.DrawLineV(world.projecterLine.start, world.projecterLine.end, r.WHITE);
-    // cir.drawRefPoint(world.refLine.end);
-    // cir.drawSine(world.wavePoints);
+    r.DrawLineV(world.projecterLine.start, world.projecterLine.end, r.WHITE);
+    cir.drawRefPoint(world.orbiters.at(-1));
+    cir.drawSine(world.wavePoints);
     cir.drawOrbiters(world.orbiters);
     r.EndDrawing();
 };
