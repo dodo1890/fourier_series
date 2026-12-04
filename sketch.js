@@ -1,51 +1,81 @@
 const r = require("raylib");
-const c = require("./configs");
-const cir = require("./circles");
+const w = require("./wave");
+const o = require("./orbiter");
+const p = require("./projector");
 
-const running = function () {
+function running() {
     return !r.WindowShouldClose();
-};
+}
 
-const setup = function () {
-    const { WIDTH, HEIGHT, FPS } = c.screen;
+function createWorld() {
+    const world = {};
+    world.screenDimensions = { width: 1500, height: 1000, FPS: 60 };
+    world.center = { x: 150, y: 500 };
+    world.orbitRadius = 130;
+    world.waveX = 750;
+    world.wavePoints = [];
+
+    world.orbitConfig = {
+        count: 7,
+        initialRadius: 100,
+        radiusDecrement: 20,
+        initialSpeed: 1,
+    };
+    world.horizontalProjector = {
+        start: { x: 0, y: 0 },
+        end: { x: 0, y: 0 },
+    };
+
+    world.orbiters = o.createOrbiters(world);
+
+    initializeWindow(world.screenDimensions);
+    return world;
+}
+
+function setup() {
+    return createWorld();
+}
+
+function initializeWindow(dimensions) {
+    const { width, height, FPS } = dimensions;
 
     r.SetTraceLogLevel(r.LOG_NONE);
-    r.InitWindow(WIDTH, HEIGHT, "fourier series");
+    r.InitWindow(width, height, "fourier series");
     r.SetTargetFPS(FPS);
+}
 
-    const world = {
-        screen: c.screen,
-        orbitConfig: { ...c.orbitConfig },
-        circle: { ...c.circle },
-        // refLine: { ...c.refLine },
-        orbiters: [...c.orbiters],
-        projecterLine: { ...c.projecterLine },
-        angle: c.angle,
-        wavePoints: c.wavePoints,
-    };
-    return world;
-};
+function update(world) {
+    const dt = r.GetFrameTime();
 
-const update = (world) => {
-    cir.updateProjector(world);
-    cir.createWavePoints(world);
-    cir.updateOrbiter(world);
-};
+    o.updateOrbiters(world, dt);
+    p.updateProjectors(world);
+    w.updateWave(world);
+}
 
-const draw = function (world) {
+function draw(world) {
+    const { center, orbitRadius, orbiters, wavePoints } = world;
+
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
-    cir.drawCircles(world.circle);
-    // r.DrawLineV(world.refLine.start, world.refLine.end, r.WHITE);
-    r.DrawLineV(world.projecterLine.start, world.projecterLine.end, r.WHITE);
-    cir.drawRefPoint(world.orbiters.at(-1));
-    cir.drawSine(world.wavePoints);
-    cir.drawOrbiters(world.orbiters);
+
+    r.DrawCircleLines(center.x, center.y, orbitRadius, r.GRAY);
+
+    o.drawOrbiters(orbiters);
+    p.drawProjector(world);
+    // w.drawWavePoints(wavePoints);
+    w.drawPath(wavePoints);
+
     r.EndDrawing();
-};
+}
 
-const teardown = function () {
+function teardown() {
     r.CloseWindow();
-};
+}
 
-module.exports = { running, setup, update, draw, teardown };
+module.exports = {
+    running,
+    setup,
+    update,
+    draw,
+    teardown,
+};
