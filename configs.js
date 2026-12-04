@@ -1,13 +1,21 @@
 const r = require("raylib");
-const c = require("./circles");
+const cir = require("./circles");
 
 const screen = {
-    WIDTH: 1504,
-    HEIGHT: 512,
+    WIDTH: 1500,
+    HEIGHT: 1000,
     FPS: 60,
 };
 
-const circle = { x: 256, y: 256, r: 200 };
+const circle = { x: 200, y: 500, r: 150 };
+
+const orbitConfig = {
+    count: 7,
+    r: 100,
+    radiusDecriment: 20,
+    initialSpeed: 2,
+};
+const orbiters = cir.createOrbiters(orbitConfig);
 
 const refLine = {
     start: { x: circle.x, y: circle.y },
@@ -30,4 +38,5 @@ module.exports = {
     angle,
     projecterLine,
     wavePoints,
+    orbiters,
 };
