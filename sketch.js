@@ -12,12 +12,12 @@ function createWorld() {
     world.screenDimensions = { width: 1500, height: 1000, FPS: 60 };
     world.center = { x: 150, y: 500 };
     world.orbitRadius = 130;
-    world.waveX = 750;
+    world.waveX = 400;
     world.wavePoints = [];
 
     world.orbitConfig = {
         count: 7,
-        initialRadius: 100,
+        initialRadius: 130 / 3,
         radiusDecrement: 20,
         initialSpeed: 1,
     };
@@ -45,11 +45,13 @@ function initializeWindow(dimensions) {
 }
 
 function update(world) {
-    const dt = r.GetFrameTime();
+    if (!r.IsKeyDown(r.KEY_SPACE)) {
+        const dt = r.GetFrameTime();
 
-    o.updateOrbiters(world, dt);
-    p.updateProjectors(world);
-    w.updateWave(world);
+        o.updateOrbiters(world, dt);
+        p.updateProjectors(world);
+        w.updateWave(world);
+    }
 }
 
 function draw(world) {

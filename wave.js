@@ -11,7 +11,7 @@ function updateWave(world) {
     world.waveX++;
 
     if (world.waveX > 1500) {
-        world.waveX = 750;
+        world.waveX = 400;
         world.wavePoints = [];
     }
 }

@@ -7,7 +7,7 @@ const running = () => {
 const setup = () => {
     const world = {};
     world.screenDimensions = { width: 1000, height: 500, FPS: 60 };
-    world.circle = { x: 120, y: 250, r: 100 };
+    world.circle = { x: 200, y: 250, r: 100 };
     world.radiusLine = { start: { x: 120, y: 250 }, end: { x: 300, y: 250 } };
     world.sineProjector = {
         start: world.radiusLine.end,

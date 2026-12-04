@@ -3,15 +3,19 @@ const r = require("raylib");
 function createOrbiters(world) {
     const { orbitConfig } = world;
     const orbiters = [];
+
     for (let i = 0; i < orbitConfig.count; i++) {
+        const harmonic = 2 * i + 1;
+
         orbiters.push({
-            r: orbitConfig.initialRadius - i * orbitConfig.radiusDecrement,
-            speed: orbitConfig.initialSpeed * i + 1,
+            r: orbitConfig.initialRadius / harmonic,
+            speed: orbitConfig.initialSpeed * harmonic,
             angle: 0,
             x: 0,
             y: 0,
         });
     }
+
     return orbiters;
 }
 
